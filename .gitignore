@@ -1,0 +1,9 @@
+*.o
+*.a
+*.bpe
+/bpetok
+/tests/*
+!/tests/*.c
+!/tests/*.h
+/examples/*
+!/examples/*.c
