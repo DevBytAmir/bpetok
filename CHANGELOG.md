@@ -10,3 +10,4 @@ and this project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Makefile with a sanitizer build, and a small test runner.
+- Vocabulary table with a hash map from token to id, starting from the 256 byte tokens.
