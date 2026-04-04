@@ -14,3 +14,9 @@ make clean
 ```
 
 Run `make clean` when switching between a normal and a sanitizer build.
+
+## How it works
+
+**Tokens are bytes.** The vocabulary starts with the 256 possible byte values, so every input can be
+encoded. Inside the library a token is written as one `<xx>` chunk per byte, so the token for "hi"
+is `<68><69>`. This keeps tokens printable even when they hold part of a UTF-8 character.
