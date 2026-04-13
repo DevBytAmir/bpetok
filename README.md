@@ -1,6 +1,7 @@
 # bpetok
 
-A byte pair encoding (BPE) tokenizer written in C11. It learns a vocabulary from plain text.
+A byte pair encoding (BPE) tokenizer written in C11. It learns a vocabulary from plain text and
+turns text into token ids and back.
 
 ## Building
 
@@ -33,3 +34,7 @@ and the pair counts next to it are updated. This repeats until the vocabulary re
 size or no pair is left. A heap keeps the best pair cheap to find, and ties go to the pair with the
 lower ids, so the same input always gives the same vocabulary. On a laptop, 1.1 MB of Shakespeare
 trains to 8,192 tokens in about 2 seconds.
+
+**Encoding.** Each piece starts as bytes. The merge with the lowest rank (the one learned first)
+that fits anywhere in the piece is applied, then the next, until none fits. Decoding joins the
+bytes of each token.
