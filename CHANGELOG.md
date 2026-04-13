@@ -13,3 +13,4 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Vocabulary table with a hash map from token to id, starting from the 256 byte tokens.
 - Splitting of text into pieces with GPT-2's rule, so merges stay inside words.
 - Training of merges from a text file or a folder of text files.
+- Encoding by merge rank, and decoding back to the exact input bytes.
