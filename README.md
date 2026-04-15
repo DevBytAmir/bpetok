@@ -3,6 +3,8 @@
 A byte pair encoding (BPE) tokenizer written in C11. It learns a vocabulary from plain text and
 turns text into token ids and back.
 
+It builds into a static library with one public header and has no dependencies.
+
 ## Building
 
 You need a C11 compiler and `make`.
@@ -15,6 +17,35 @@ make clean
 ```
 
 Run `make clean` when switching between a normal and a sanitizer build.
+
+## Library
+
+```c
+#include "bpetok.h"
+
+BpeTok *tok = bpetok_create();
+
+if (bpetok_train(tok, "corpus.txt", 8192) < 0)
+    fprintf(stderr, "%s\n", bpetok_error(tok));
+
+size_t n;
+int  *ids  = bpetok_encode(tok, "hello world", &n);
+char *text = bpetok_decode(tok, ids, n);
+
+bpetok_free_tokens(ids);
+bpetok_free_string(text);
+bpetok_free(tok);
+```
+
+Functions that return `int` give 0 on success and -1 on failure, functions that return a pointer
+give `NULL` on failure, and `bpetok_error` then says what went wrong. The full API is in
+[`include/bpetok.h`](include/bpetok.h).
+
+To use the library in another project:
+
+```sh
+cc my_program.c -Ipath/to/bpetok/include path/to/bpetok/libbpetok.a -o my_program
+```
 
 ## How it works
 
