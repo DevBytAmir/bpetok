@@ -32,6 +32,10 @@ char       *bpetok_decode(BpeTok *tok, const int *ids, size_t len);
 void        bpetok_free_tokens(int *ids);
 void        bpetok_free_string(char *str);
 
+/* Saves to and loads from bpetok's own .bpe text format. */
+int         bpetok_save(BpeTok *tok, const char *path);
+int         bpetok_load(BpeTok *tok, const char *path);
+
 int         bpetok_vocab_size(const BpeTok *tok);
 int         bpetok_merge_count(const BpeTok *tok);
 
