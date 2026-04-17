@@ -1,6 +1,7 @@
 #include "bpetok.h"
 #include "encode.h"
 #include "error.h"
+#include "io.h"
 #include "merges.h"
 #include "train.h"
 #include "vocab.h"
@@ -64,6 +65,19 @@ char *bpetok_decode(BpeTok *tok, const int *ids, size_t len) {
 
 void bpetok_free_tokens(int *ids) { free(ids); }
 void bpetok_free_string(char *str) { free(str); }
+
+int bpetok_save(BpeTok *tok, const char *path) {
+    return io_save(&tok->vocab, &tok->merges, path, tok->error);
+}
+
+int bpetok_load(BpeTok *tok, const char *path) {
+    if (reset(tok) < 0) return -1;
+    if (io_load(&tok->vocab, &tok->merges, path, tok->error) < 0) {
+        reset(tok);
+        return -1;
+    }
+    return 0;
+}
 
 int bpetok_vocab_size(const BpeTok *tok) { return tok->vocab.size; }
 int bpetok_merge_count(const BpeTok *tok) { return tok->merges.count; }

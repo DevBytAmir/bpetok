@@ -25,7 +25,7 @@ Run `make clean` when switching between a normal and a sanitizer build.
 
 BpeTok *tok = bpetok_create();
 
-if (bpetok_train(tok, "corpus.txt", 8192) < 0)
+if (bpetok_train(tok, "corpus.txt", 8192) < 0 || bpetok_save(tok, "my.bpe") < 0)
     fprintf(stderr, "%s\n", bpetok_error(tok));
 
 size_t n;
@@ -37,9 +37,9 @@ bpetok_free_string(text);
 bpetok_free(tok);
 ```
 
-Functions that return `int` give 0 on success and -1 on failure, functions that return a pointer
-give `NULL` on failure, and `bpetok_error` then says what went wrong. The full API is in
-[`include/bpetok.h`](include/bpetok.h).
+A vocabulary can also come from a `.bpe` file with `bpetok_load`. Functions that return `int` give
+0 on success and -1 on failure, functions that return a pointer give `NULL` on failure, and
+`bpetok_error` then says what went wrong. The full API is in [`include/bpetok.h`](include/bpetok.h).
 
 To use the library in another project:
 
@@ -69,3 +69,20 @@ trains to 8,192 tokens in about 2 seconds.
 **Encoding.** Each piece starts as bytes. The merge with the lowest rank (the one learned first)
 that fits anywhere in the piece is applied, then the next, until none fits. Decoding joins the
 bytes of each token.
+
+## The .bpe format
+
+```
+bpetok 1
+vocab 258
+0 <00>
+...
+256 <74><68>
+257 <74><68><65>
+merges 2
+116 104 256
+256 101 257
+```
+
+The header, then one line per token (`id token`), then one line per merge (`left right result`) in
+the order the merges were learned.

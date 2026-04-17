@@ -15,5 +15,6 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Training of merges from a text file or a folder of text files.
 - Encoding by merge rank, and decoding back to the exact input bytes.
 - Public API in `include/bpetok.h`, with an error message for every failure.
+- Saving and loading vocabularies in the plain text `.bpe` format.
 
 [Unreleased]: https://github.com/DevBytAmir/bpetok/commits/main
