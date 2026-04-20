@@ -16,3 +16,5 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Encoding by merge rank, and decoding back to the exact input bytes.
 - Public API in `include/bpetok.h`, with an error message for every failure.
 - Saving and loading vocabularies in the plain text `.bpe` format.
+- Import of GPT-2's `vocab.json` and `merges.txt` and of Hugging Face's `tokenizer.json`, with a
+  test that compares encoding with GPT-2.

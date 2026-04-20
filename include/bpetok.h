@@ -36,6 +36,11 @@ void        bpetok_free_string(char *str);
 int         bpetok_save(BpeTok *tok, const char *path);
 int         bpetok_load(BpeTok *tok, const char *path);
 
+/* Loads a byte-level BPE vocabulary from GPT-2's vocab.json and merges.txt,
+   or from a Hugging Face tokenizer.json. */
+int         bpetok_import_gpt2(BpeTok *tok, const char *vocab_json, const char *merges_txt);
+int         bpetok_import_hf(BpeTok *tok, const char *tokenizer_json);
+
 int         bpetok_vocab_size(const BpeTok *tok);
 int         bpetok_merge_count(const BpeTok *tok);
 

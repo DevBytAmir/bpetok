@@ -1,6 +1,7 @@
 #include "bpetok.h"
 #include "encode.h"
 #include "error.h"
+#include "import.h"
 #include "io.h"
 #include "merges.h"
 #include "train.h"
@@ -73,6 +74,24 @@ int bpetok_save(BpeTok *tok, const char *path) {
 int bpetok_load(BpeTok *tok, const char *path) {
     if (reset(tok) < 0) return -1;
     if (io_load(&tok->vocab, &tok->merges, path, tok->error) < 0) {
+        reset(tok);
+        return -1;
+    }
+    return 0;
+}
+
+int bpetok_import_gpt2(BpeTok *tok, const char *vocab_json, const char *merges_txt) {
+    if (reset(tok) < 0) return -1;
+    if (import_gpt2(&tok->vocab, &tok->merges, vocab_json, merges_txt, tok->error) < 0) {
+        reset(tok);
+        return -1;
+    }
+    return 0;
+}
+
+int bpetok_import_hf(BpeTok *tok, const char *tokenizer_json) {
+    if (reset(tok) < 0) return -1;
+    if (import_hf(&tok->vocab, &tok->merges, tokenizer_json, tok->error) < 0) {
         reset(tok);
         return -1;
     }
