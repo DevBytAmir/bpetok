@@ -1,9 +1,11 @@
 # bpetok
 
-A byte pair encoding (BPE) tokenizer written in C11. It learns a vocabulary from plain text and
-turns text into token ids and back.
+A byte pair encoding (BPE) tokenizer written in C11. It learns a vocabulary from plain text, turns
+text into token ids and back, and can load the byte-level vocabularies of GPT-2 and Hugging Face
+tokenizers. With GPT-2's vocabulary it gives the same token ids as GPT-2's own tokenizer.
 
-It builds into a static library with one public header and has no dependencies.
+It builds into a static library with one public header. The only dependency is
+[cJSON](https://github.com/DaveGamble/cJSON), which is included in `third_party/`.
 
 ## Building
 
@@ -17,6 +19,16 @@ make clean
 ```
 
 Run `make clean` when switching between a normal and a sanitizer build.
+
+To check encoding against GPT-2, download its `vocab.json` and `merges.txt` into a folder and point
+the tests at it:
+
+```sh
+mkdir gpt2
+curl -L -o gpt2/vocab.json https://huggingface.co/openai-community/gpt2/resolve/main/vocab.json
+curl -L -o gpt2/merges.txt https://huggingface.co/openai-community/gpt2/resolve/main/merges.txt
+BPETOK_GPT2_DIR=gpt2 make test
+```
 
 ## Library
 
@@ -37,9 +49,10 @@ bpetok_free_string(text);
 bpetok_free(tok);
 ```
 
-A vocabulary can also come from a `.bpe` file with `bpetok_load`. Functions that return `int` give
-0 on success and -1 on failure, functions that return a pointer give `NULL` on failure, and
-`bpetok_error` then says what went wrong. The full API is in [`include/bpetok.h`](include/bpetok.h).
+A vocabulary can also come from `bpetok_load` (a `.bpe` file), `bpetok_import_gpt2` or
+`bpetok_import_hf`. Functions that return `int` give 0 on success and -1 on failure, functions that
+return a pointer give `NULL` on failure, and `bpetok_error` then says what went wrong. The full API
+is in [`include/bpetok.h`](include/bpetok.h).
 
 To use the library in another project:
 
@@ -70,6 +83,10 @@ trains to 8,192 tokens in about 2 seconds.
 that fits anywhere in the piece is applied, then the next, until none fits. Decoding joins the
 bytes of each token.
 
+**GPT-2 and Hugging Face vocabularies.** These files show every byte as a printable character, so a
+space appears as `Ġ`. On import, tokens are converted back to bytes, and ids and merge order are
+kept as they are. A tokenizer is only accepted if it is byte-level BPE.
+
 ## The .bpe format
 
 ```
@@ -86,3 +103,13 @@ merges 2
 
 The header, then one line per token (`id token`), then one line per merge (`left right result`) in
 the order the merges were learned.
+
+## Limitations
+
+- Character classes are decided per byte: every byte from 0x80 up counts as a letter. For GPT-2
+  this matched OpenAI's tokenizer on every text tested, but text with non-ASCII digits or
+  punctuation can split differently.
+- Encoding always uses GPT-2's splitting rule. Tokenizers built with a different rule, such as
+  those of GPT-4 or Llama 3, import fine but will not encode exactly as the original.
+- Input text is a C string, so it cannot contain a zero byte.
+- Training keeps every distinct piece of the corpus in memory.
