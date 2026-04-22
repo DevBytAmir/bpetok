@@ -4,15 +4,24 @@ A byte pair encoding (BPE) tokenizer written in C11. It learns a vocabulary from
 text into token ids and back, and can load the byte-level vocabularies of GPT-2 and Hugging Face
 tokenizers. With GPT-2's vocabulary it gives the same token ids as GPT-2's own tokenizer.
 
-It builds into a static library with one public header. The only dependency is
-[cJSON](https://github.com/DaveGamble/cJSON), which is included in `third_party/`.
+It builds into a static library with one public header, plus a command line tool. The only
+dependency is [cJSON](https://github.com/DaveGamble/cJSON), which is included in `third_party/`.
+
+## Features
+
+- Training on a text file or a folder of text files, up to any vocabulary size.
+- Byte-level tokens, so any input can be encoded and there is never an unknown token.
+- GPT-2's rule for splitting text before merging, so merges stay inside words.
+- A plain text vocabulary format (`.bpe`) that is easy to read and diff.
+- Import of GPT-2's `vocab.json` and `merges.txt`, and of a Hugging Face `tokenizer.json`.
+- Clear error messages from every function that can fail.
 
 ## Building
 
 You need a C11 compiler and `make`.
 
 ```sh
-make                 # builds libbpetok.a
+make                 # builds libbpetok.a and the bpetok tool
 make test            # builds and runs the tests
 make SANITIZE=1 test # the same with AddressSanitizer and UndefinedBehaviorSanitizer
 make clean
@@ -29,6 +38,31 @@ curl -L -o gpt2/vocab.json https://huggingface.co/openai-community/gpt2/resolve/
 curl -L -o gpt2/merges.txt https://huggingface.co/openai-community/gpt2/resolve/main/merges.txt
 BPETOK_GPT2_DIR=gpt2 make test
 ```
+
+## Command line
+
+```sh
+# Learn a vocabulary of 8,192 tokens
+bpetok train corpus.txt --vocab-size small --output my.bpe
+bpetok train ./texts/ --vocab-size 32000 --output my.bpe
+
+# Encode text (from a file, from standard input, or given directly)
+bpetok encode notes.txt --vocab my.bpe
+echo "hello world" | bpetok encode - --vocab my.bpe
+bpetok encode --text "hello world" --vocab my.bpe --output ids.txt
+
+# Decode token ids back to text
+bpetok decode ids.txt --vocab my.bpe
+
+# Convert GPT-2 or Hugging Face files to a .bpe vocabulary
+bpetok import --gpt2 vocab.json merges.txt --output gpt2.bpe
+bpetok import --hf tokenizer.json --output model.bpe
+
+# Show the size of a vocabulary and its last learned tokens
+bpetok inspect my.bpe --last 10
+```
+
+The vocabulary size presets are `small` (8,192), `gpt2` (50,257) and `large` (65,536).
 
 ## Library
 
@@ -113,3 +147,20 @@ the order the merges were learned.
   those of GPT-4 or Llama 3, import fine but will not encode exactly as the original.
 - Input text is a C string, so it cannot contain a zero byte.
 - Training keeps every distinct piece of the corpus in memory.
+
+## Project layout
+
+```
+include/bpetok.h      public API
+src/vocab.c           token table with a hash map from token to id
+src/pretok.c          GPT-2 style splitting of text into pieces
+src/merges.c          merge rules with a lookup from pair to rank
+src/train.c           training
+src/encode.c          encoding and decoding
+src/io.c              the .bpe format
+src/import.c          GPT-2 and Hugging Face import
+src/bpetok.c          the public API
+src/cli.c             the bpetok tool
+tests/                one test program per module
+third_party/cjson/    cJSON 1.7.19
+```

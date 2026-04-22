@@ -18,5 +18,6 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Saving and loading vocabularies in the plain text `.bpe` format.
 - Import of GPT-2's `vocab.json` and `merges.txt` and of Hugging Face's `tokenizer.json`, with a
   test that compares encoding with GPT-2.
+- `bpetok` command line tool with `train`, `encode`, `decode`, `import` and `inspect`.
 
 [Unreleased]: https://github.com/DevBytAmir/bpetok/commits/main
