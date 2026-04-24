@@ -21,7 +21,7 @@ dependency is [cJSON](https://github.com/DaveGamble/cJSON), which is included in
 You need a C11 compiler and `make`.
 
 ```sh
-make                 # builds libbpetok.a and the bpetok tool
+make                 # builds libbpetok.a, the bpetok tool and the example
 make test            # builds and runs the tests
 make SANITIZE=1 test # the same with AddressSanitizer and UndefinedBehaviorSanitizer
 make clean
@@ -86,7 +86,8 @@ bpetok_free(tok);
 A vocabulary can also come from `bpetok_load` (a `.bpe` file), `bpetok_import_gpt2` or
 `bpetok_import_hf`. Functions that return `int` give 0 on success and -1 on failure, functions that
 return a pointer give `NULL` on failure, and `bpetok_error` then says what went wrong. The full API
-is in [`include/bpetok.h`](include/bpetok.h).
+is in [`include/bpetok.h`](include/bpetok.h), and [`examples/basic_usage.c`](examples/basic_usage.c)
+is a complete program.
 
 To use the library in another project:
 
@@ -162,5 +163,6 @@ src/import.c          GPT-2 and Hugging Face import
 src/bpetok.c          the public API
 src/cli.c             the bpetok tool
 tests/                one test program per module
+examples/             a complete example program
 third_party/cjson/    cJSON 1.7.19
 ```
