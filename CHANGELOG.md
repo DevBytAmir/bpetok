@@ -20,5 +20,6 @@ and this project uses [Semantic Versioning](https://semver.org/).
   test that compares encoding with GPT-2.
 - `bpetok` command line tool with `train`, `encode`, `decode`, `import` and `inspect`.
 - Example program in `examples/basic_usage.c`.
+- MIT license.
 
 [Unreleased]: https://github.com/DevBytAmir/bpetok/commits/main
