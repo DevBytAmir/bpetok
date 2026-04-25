@@ -166,3 +166,7 @@ tests/                one test program per module
 examples/             a complete example program
 third_party/cjson/    cJSON 1.7.19
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE). cJSON is also under the MIT license.
