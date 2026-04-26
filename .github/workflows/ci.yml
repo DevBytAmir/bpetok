@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Test
+        run: make test
+
+      - name: Test with sanitizers
+        run: make clean && make SANITIZE=1 test
+
+  gpt2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download GPT-2 vocabulary
+        run: |
+          mkdir gpt2
+          curl -fsSL -o gpt2/vocab.json https://huggingface.co/openai-community/gpt2/resolve/main/vocab.json
+          curl -fsSL -o gpt2/merges.txt https://huggingface.co/openai-community/gpt2/resolve/main/merges.txt
+
+      - name: Compare encoding with GPT-2
+        run: make tests/test_gpt2 && BPETOK_GPT2_DIR=gpt2 ./tests/test_gpt2
