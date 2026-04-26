@@ -21,3 +21,5 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - `bpetok` command line tool with `train`, `encode`, `decode`, `import` and `inspect`.
 - Example program in `examples/basic_usage.c`.
 - MIT license.
+- GitHub Actions workflow that builds and tests with gcc and clang, with and without sanitizers,
+  and compares encoding with GPT-2.
