@@ -23,3 +23,4 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - MIT license.
 - GitHub Actions workflow that builds and tests with gcc and clang, with and without sanitizers,
   and compares encoding with GPT-2.
+- README with badges, a terminal demo, a diagram of how merging works and measured timings.
