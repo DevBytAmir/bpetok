@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-04-28
+
 ### Added
 
 - Makefile with a sanitizer build, and a small test runner.
@@ -25,4 +27,5 @@ and this project uses [Semantic Versioning](https://semver.org/).
   and compares encoding with GPT-2.
 - README with badges, a terminal demo, a diagram of how merging works and measured timings.
 
-[Unreleased]: https://github.com/DevBytAmir/bpetok/commits/main
+[Unreleased]: https://github.com/DevBytAmir/bpetok/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/DevBytAmir/bpetok/releases/tag/v1.0.0
