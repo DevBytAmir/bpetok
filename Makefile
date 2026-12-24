@@ -1,6 +1,6 @@
 CFLAGS   ?= -O2
 CFLAGS   += -std=c11 -Wall -Wextra -Wpedantic
-CPPFLAGS += -D_POSIX_C_SOURCE=200809L -Iinclude -Isrc -Ithird_party/cjson
+CPPFLAGS += -D_POSIX_C_SOURCE=200809L -Iinclude -iquote src -Ithird_party/cjson
 
 ifeq ($(SANITIZE),1)
 CFLAGS  += -g -fsanitize=address,undefined -fno-omit-frame-pointer
@@ -37,4 +37,5 @@ test: $(TESTS)
 	@failed=0; for t in $(TESTS); do ./$$t || failed=1; done; exit $$failed
 
 clean:
-	$(RM) src/*.o third_party/cjson/*.o libbpetok.a bpetok $(TESTS) $(EXAMPLES)
+	$(RM) src/*.o third_party/cjson/*.o libbpetok.a bpetok bpetok.exe $(TESTS) $(EXAMPLES) \
+	      $(TESTS:=.exe) $(EXAMPLES:=.exe)

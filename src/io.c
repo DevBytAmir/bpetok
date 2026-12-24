@@ -22,7 +22,7 @@ int io_save(const Vocab *vocab, const MergeList *merges, const char *path, char 
             return -1;
         }
     }
-    FILE *f = fopen(path, "w");
+    FILE *f = fopen(path, "wb");
     if (!f) { set_error(err, "cannot write %s: %s", path, strerror(errno)); return -1; }
     fprintf(f, "%s\nvocab %d\n", MAGIC, vocab->size);
     for (int i = 0; i < vocab->size; i++) fprintf(f, "%d %s\n", i, vocab->strs[i]);
@@ -45,7 +45,7 @@ static char *read_line(FILE *f, char *buf, size_t size) {
 }
 
 int io_load(Vocab *vocab, MergeList *merges, const char *path, char *err) {
-    FILE *f = fopen(path, "r");
+    FILE *f = fopen(path, "rb");
     if (!f) { set_error(err, "cannot open %s: %s", path, strerror(errno)); return -1; }
 
     char line[16384];
