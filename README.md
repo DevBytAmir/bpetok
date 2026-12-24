@@ -8,7 +8,7 @@
 [![Version](https://img.shields.io/github/v/tag/DevBytAmir/bpetok?style=for-the-badge&label=Version&color=FF8C00&labelColor=1a1a1a)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3DDC97?style=for-the-badge&labelColor=1a1a1a)](LICENSE)
 <br/>
-[![C11](https://img.shields.io/badge/C11-no%20dependencies*-A8B9CC?style=for-the-badge&logo=c&logoColor=white&labelColor=1a1a1a)](#building)
+[![C11](https://img.shields.io/badge/C11-no%20dependencies*-A8B9CC?style=for-the-badge&logo=c&logoColor=white&labelColor=1a1a1a)](#quick-start)
 [![GPT-2](https://img.shields.io/badge/GPT--2-same%20ids%20as%20tiktoken-2f6f9f?style=for-the-badge&labelColor=1a1a1a)](#gpt-2-and-hugging-face-vocabularies)
 [![Sanitizers](https://img.shields.io/badge/ASan%20%2B%20UBSan-clean-1f7a5a?style=for-the-badge&labelColor=1a1a1a)](#testing)
 
@@ -203,9 +203,9 @@ Measured on an Intel Core i9-13900H laptop with the default `-O2` build, one thr
 
 | Task | Time |
 |---|---|
-| Train 8,192 tokens on Tiny Shakespeare (1.1 MB) | 2.0 s |
-| Import GPT-2 (50,257 tokens, 50,000 merges) | 0.13 s |
-| Encode Tiny Shakespeare with GPT-2, including loading the vocabulary | 0.11 s |
+| Train 8,192 tokens on Tiny Shakespeare (1.1 MB) | 1.1 s |
+| Import GPT-2 (50,257 tokens, 50,000 merges) | 0.07 s |
+| Encode Tiny Shakespeare with GPT-2, including loading the vocabulary | 0.09 s |
 
 ## Testing
 

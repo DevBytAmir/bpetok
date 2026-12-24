@@ -7,6 +7,15 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- README timings measured again on the same laptop: training 8,192 tokens takes 1.1 s, importing
+  GPT-2 0.07 s and encoding Tiny Shakespeare 0.09 s.
+
+### Fixed
+
+- The C11 badge in the README links to the quick start instead of a missing section.
+
 ## [1.0.0] - 2026-04-28
 
 ### Added
