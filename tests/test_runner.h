@@ -37,12 +37,13 @@ static int current_failed;
 /* Writes `contents` to a new temporary file and returns its path (freed by the caller). */
 static inline char *temp_file(const char *contents) {
     const char *dir = getenv("TMPDIR");
+    if (!dir || !*dir) dir = getenv("TEMP");
     char *path = malloc(4096);
     if (!path) return NULL;
     snprintf(path, 4096, "%s/bpetok-test-XXXXXX", dir && *dir ? dir : "/tmp");
     int fd = mkstemp(path);
     if (fd < 0) { free(path); return NULL; }
-    FILE *f = fdopen(fd, "w");
+    FILE *f = fdopen(fd, "wb");
     if (contents) fputs(contents, f);
     fclose(f);
     return path;

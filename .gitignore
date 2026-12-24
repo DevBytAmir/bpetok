@@ -2,6 +2,7 @@
 *.a
 *.bpe
 /bpetok
+/bpetok.exe
 /tests/*
 !/tests/*.c
 !/tests/*.h

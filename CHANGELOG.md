@@ -7,6 +7,12 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Windows support with MinGW: the build keeps `src/` for quoted includes only, so `src/io.h` no
+  longer hides the system `<io.h>`, the tool reads and writes standard input and output as binary,
+  and `.bpe` files are written with `\n` line breaks on every system.
+
 ### Changed
 
 - README timings measured again on the same laptop: training 8,192 tokens takes 1.1 s, importing

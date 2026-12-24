@@ -57,7 +57,8 @@ header and a command line tool.
 
 ## Quick start
 
-You need a C11 compiler and `make`.
+You need a C11 compiler and `make`. On Windows, use the UCRT64 shell of
+[MSYS2](https://www.msys2.org/) and install them with `pacman -S make mingw-w64-ucrt-x86_64-gcc`.
 
 ```sh
 git clone https://github.com/DevBytAmir/bpetok.git
