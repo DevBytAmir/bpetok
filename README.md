@@ -225,8 +225,9 @@ curl -LO https://huggingface.co/openai-community/gpt2/resolve/main/merges.txt
 cd .. && BPETOK_GPT2_DIR=gpt2 make test
 ```
 
-On every push, CI runs the tests with gcc and clang, with and without sanitizers, and the GPT-2
-comparison.
+On every push to `main` and every pull request, CI runs the tests with gcc and clang on Linux and
+with clang on macOS, each with and without sanitizers, and with gcc on Windows. It also runs the
+GPT-2 comparison.
 
 ## Limitations
 
