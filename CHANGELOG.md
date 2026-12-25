@@ -15,6 +15,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- CI runs the tests on Linux, macOS and Windows, and only for pushes to `main` and pull requests.
 - README timings measured again on the same laptop: training 8,192 tokens takes 1.1 s, importing
   GPT-2 0.07 s and encoding Tiny Shakespeare 0.09 s.
 
