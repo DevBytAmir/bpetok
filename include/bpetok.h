@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define BPETOK_VERSION "1.0.0"
+#define BPETOK_VERSION "1.1.0"
 
 /* A tokenizer: a vocabulary and the merge rules learned for it. */
 typedef struct BpeTok BpeTok;

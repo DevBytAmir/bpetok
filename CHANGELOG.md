@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
 ### Added
 
 - Windows support with MinGW: the build keeps `src/` for quoted includes only, so `src/io.h` no
@@ -45,5 +47,6 @@ and this project uses [Semantic Versioning](https://semver.org/).
   and compares encoding with GPT-2.
 - README with badges, a terminal demo, a diagram of how merging works and measured timings.
 
-[Unreleased]: https://github.com/DevBytAmir/bpetok/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/DevBytAmir/bpetok/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/DevBytAmir/bpetok/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/DevBytAmir/bpetok/releases/tag/v1.0.0
