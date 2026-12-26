@@ -12,6 +12,8 @@ and this project uses [Semantic Versioning](https://semver.org/).
 - Windows support with MinGW: the build keeps `src/` for quoted includes only, so `src/io.h` no
   longer hides the system `<io.h>`, the tool reads and writes standard input and output as binary,
   and `.bpe` files are written with `\n` line breaks on every system.
+- Release workflow that builds and tests `bpetok`, `libbpetok.a` and `bpetok.h` for Linux, macOS and
+  Windows, on x86_64 and ARM64, and attaches an archive for each to the release.
 
 ### Changed
 
