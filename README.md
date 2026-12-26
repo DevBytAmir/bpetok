@@ -32,17 +32,18 @@ header and a command line tool.
 ## Contents
 
 1. [Features](#features)
-2. [Quick start](#quick-start)
-3. [Command line](#command-line)
-4. [Library](#library)
-5. [How it works](#how-it-works)
-6. [GPT-2 and Hugging Face vocabularies](#gpt-2-and-hugging-face-vocabularies)
-7. [The .bpe format](#the-bpe-format)
-8. [Performance](#performance)
-9. [Testing](#testing)
-10. [Limitations](#limitations)
-11. [Project layout](#project-layout)
-12. [License](#license)
+2. [Download](#download)
+3. [Quick start](#quick-start)
+4. [Command line](#command-line)
+5. [Library](#library)
+6. [How it works](#how-it-works)
+7. [GPT-2 and Hugging Face vocabularies](#gpt-2-and-hugging-face-vocabularies)
+8. [The .bpe format](#the-bpe-format)
+9. [Performance](#performance)
+10. [Testing](#testing)
+11. [Limitations](#limitations)
+12. [Project layout](#project-layout)
+13. [License](#license)
 
 ## Features
 
@@ -54,6 +55,17 @@ header and a command line tool.
 | **Import** | Reads GPT-2's `vocab.json` and `merges.txt` and Hugging Face's `tokenizer.json`, and encodes with them exactly like the originals. |
 | **Readable format** | Saves vocabularies as plain text that is easy to inspect and diff. |
 | **Errors** | Every function that can fail says why, for example `cannot open corpus.txt: No such file or directory`. |
+
+## Download
+
+Each release has the `bpetok` tool, `libbpetok.a` and `bpetok.h` built for Linux, macOS and Windows,
+on x86_64 and ARM64. Download the archive for your system from the
+[latest release](https://github.com/DevBytAmir/bpetok/releases/latest):
+
+```sh
+tar -xzf bpetok-linux-x86_64.tar.gz
+./bpetok-linux-x86_64/bpetok --version
+```
 
 ## Quick start
 
